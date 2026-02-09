@@ -1,7 +1,7 @@
-# Détection de fraude Mobile Money — Federated Learning (MVP)
+# Détection de fraude Mobile Money — Federated Learning
 
 Ce projet propose un **système de détection de fraude en temps réel pour les transactions Mobile Money**, basé sur une **architecture distribuée avec Federated Learning (FL)**.  
-Il est conçu comme un **MVP académique réaliste**, adapté au contexte africain (Mauritanie), où la **confidentialité des données financières** est une contrainte majeure.
+Il est conçu comme un **Projet académique réaliste**, adapté au contexte africain (Mauritanie), où la **confidentialité des données financières** est une contrainte majeure.
 
 ---
 
@@ -18,6 +18,8 @@ Les approches centralisées classiques posent plusieurs problèmes :
 - Risques pour la **confidentialité des données clients**
 - Latence réseau
 - Contraintes réglementaires (Banque Centrale, protection de la vie privée)
+
+Les données utilisées proviennent d’un dataset réel de fraude bancaire (Kaggle Credit Card Fraud Detection). Afin de les adapter au contexte Mobile Money, nous avons enrichi les transactions avec des métadonnées opérationnelles tout en conservant les labels de fraude originaux. Les données ont ensuite été réparties entre plusieurs nœuds Edge, simulant des agences régionales dans un cadre de Federated Learning.
 
 👉 **Solution proposée** :  
 Un système **Federated Learning + Streaming**, où les données restent locales (Edge) et seuls les **paramètres des modèles** sont partagés.
@@ -41,7 +43,7 @@ Un système **Federated Learning + Streaming**, où les données restent locales
 
 | Composant | Rôle |
 |---------|-----|
-| Simulateur | Génération de transactions JSON (fraude / non-fraude) |
+| Simulateur | Génération a partir du fichier creditcard.csv de transactions JSON (fraude / non-fraude) |
 | Kafka | Bus de messages temps réel |
 | Edge Nodes | Entraînement local des modèles |
 | Agrégateur | Fusion des modèles (FedAvg) |
@@ -55,8 +57,7 @@ Un système **Federated Learning + Streaming**, où les données restent locales
 Les transactions simulées contiennent :
 
 - Montant
-- Heure / jour
-- Localisation
+- Heure 
 - Type de marchand
 - Canal (USSD / APP)
 - Vélocité (1h / 24h)
@@ -69,7 +70,7 @@ Les transactions simulées contiennent :
 - **Phishing** : rafales de transactions
 - **Blanchiment** : montants structurés + multi-agents
 
-Le dataset est **déséquilibré** (fraude rare), comme dans les systèmes réels.
+Le dataset est **déséquilibré** (fraude rare).
 
 ---
 
@@ -123,8 +124,6 @@ Le dashboard affiche :
   - Round FL
   - Métriques moyennes (F1)
 
-> Un seuil élevé limite les faux positifs ; il peut être ajusté pour la démonstration.
-
 ---
 
 ## Stack technique
@@ -136,28 +135,6 @@ Le dashboard affiche :
 - **Docker & Docker Compose**
 - **Streamlit**
 
----
-
-## Structure du projet
-
-```
-
-fraud-fl/
-├── docker-compose.yml
-├── simulator/
-│   └── producer_tx.py
-├── edge_node/
-│   ├── edge_train.py
-│   └── featurize.py
-├── aggregator/
-│   └── fedavg_server.py
-├── streaming/
-│   └── spark_scoring.py
-├── dashboard/
-│   └── app_streamlit.py
-└── README.md
-
-````
 
 ---
 
@@ -194,7 +171,7 @@ docker compose exec spark bash -lc "
 5. Générer des transactions :
 
 ```bash
-python simulator/producer_tx.py
+python simulator/producer_tx.py or python simulator/producer_real_data.py
 ```
 
 6. Lancer le dashboard :
@@ -235,7 +212,7 @@ streamlit run dashboard/app_streamlit.py
 
 ## Conclusion
 
-Ce MVP démontre qu’il est possible de :
+Ce projet démontre qu’il est possible de :
 
 * Détecter la fraude Mobile Money en temps réel
 * Respecter la confidentialité des données

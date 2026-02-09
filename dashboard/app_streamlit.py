@@ -5,7 +5,7 @@ from kafka import KafkaConsumer
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "kafka:9092")
 
 st.set_page_config(page_title="Fraud FL Dashboard", layout="wide")
-st.title("Détection de fraude Mobile Money — Federated Learning (MVP)")
+st.title("Détection de fraude Mobile Money — Federated Learning")
 
 @st.cache_resource
 def make_consumer(topic, group):
