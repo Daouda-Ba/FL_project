@@ -54,7 +54,7 @@ Un système **Federated Learning + Streaming**, où les données restent locales
 
 ## Simulation des données
 
-Les transactions simulées contiennent :
+Les transactions contiennent :
 
 - Montant
 - Heure 
@@ -171,7 +171,8 @@ docker compose exec spark bash -lc "
 5. Générer des transactions :
 
 ```bash
-python simulator/producer_tx.py or python simulator/producer_real_data.py
+python simulator/producer_tx.py  
+python simulator/producer_real_data.py
 ```
 
 6. Lancer le dashboard :
@@ -196,7 +197,6 @@ streamlit run dashboard/app_streamlit.py
 
 ### Limites
 
-* Données synthétiques
 * Modèle simple (logistic regression)
 * Pas de gestion avancée du concept drift
 
